@@ -4,7 +4,7 @@ wiki:
   repo: calisweetleaf/dsh-siwc-native
   lang: zh-CN
   translation_of: Changelog.md
-  source_sha256: bc8b5f28cd0d0d8e9c12f0367ff2d88aaa03799a709b56235bba006265654b79   # sha256 of the English page at translation time; mismatch = stale
+  source_sha256: dc11b81698d6e0ec0ea977fb7f701bb6b06df7542ce3e5d6f8444d9ca52cf03d   # sha256 of the English page at translation time; mismatch = stale
   source_commit: 883ad1c5403b1ff1b03eebc0b35a3c4d456d2b53
   updated: 2026-12-02
   publish_as: Changelog-zh-CN.md
@@ -80,6 +80,7 @@ Translate prose and table text. Keep code, commands, paths, keys, and numbers un
 
 - 版本 **2.1.0**（npm `latest` 是 2.0.2，更低的版本无法作为 `latest` 发布）。
 - `bundleDependencies: ["siwc-core"]` 把 `node_modules/siwc-core` 装进 tarball 一起发布；core 不在 npm 上。
+- core 现在标记为 `private: true`，因此只有插件本身可发布。产品仍是 `dsh-chatgpt-siwc`：一条 Cordis 行（`id`/`name` 为 `dsh-chatgpt-siwc`，provider 为 `siwc-dsh-core`）和一个 `bin`。
 - `homepage` / `repository` / `bugs` 现在指向 `calisweetleaf/dsh-siwc-native`。包名与 `bin` 不变。
 - 发布边界由测试强制保证：发布树中没有实验室路径、编辑日志、归档或补丁目录。
 - `engines` 不变。
@@ -92,7 +93,7 @@ Translate prose and table text. Keep code, commands, paths, keys, and numbers un
 | --- | --- |
 | `npm ci` | 退出码 0 |
 | `npm run typecheck` | 退出码 0（core + 服务端 + 客户端） |
-| `npm test` | 590 / 590 通过，33 个文件 |
+| `npm test` | 591 / 591 通过，33 个文件 |
 | `npm pack` | 161 个文件，其中 68 个位于 `node_modules/siwc-core`；无探针 |
 | 已安装 tarball 导入 | 插件入口、浏览器 bundle 与六个 `siwc-core` 子路径全部可导入 |
 | `npm publish --dry-run` | 退出码 0 |

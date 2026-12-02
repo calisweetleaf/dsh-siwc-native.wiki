@@ -80,6 +80,7 @@ The first published release built from the `0.2.1-rc.5` engine line. The `2.0.x`
 
 - Version **2.1.0** (npm `latest` is 2.0.2, so a lower version could not publish as `latest`).
 - `bundleDependencies: ["siwc-core"]` ships `node_modules/siwc-core` inside the tarball; the core is not on npm.
+- The core is now `private: true`, so only the plugin is publishable. The product stays `dsh-chatgpt-siwc`: one Cordis row (`id`/`name` `dsh-chatgpt-siwc`, provider `siwc-dsh-core`) and one `bin`.
 - `homepage` / `repository` / `bugs` now point at `calisweetleaf/dsh-siwc-native`. Package name and `bin` unchanged.
 - Release boundary enforced by test: no laboratory path, edit journal, archive, or patch directory in the shipped tree.
 - `engines` unchanged.
@@ -92,7 +93,7 @@ Local run on `release/2.1.0`, Node 24.22.1, 2026-12-02:
 | --- | --- |
 | `npm ci` | exit 0 |
 | `npm run typecheck` | exit 0 (core + server + client) |
-| `npm test` | 590 / 590 pass, 33 files |
+| `npm test` | 591 / 591 pass, 33 files |
 | `npm pack` | 161 files, 68 under `node_modules/siwc-core`; no probe |
 | Installed-tarball import | plugin entry, browser bundle, and six `siwc-core` subpaths all import |
 | `npm publish --dry-run` | exit 0 |

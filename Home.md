@@ -8,7 +8,7 @@ wiki:
   translations:
     zh-CN: Home-zh-CN.md
   publish_as: Home.md
-  release_note: 2.1.0 facts verified on the release/2.1.0 working tree (typecheck exit 0, 590/590 tests across 33 files, npm pack with node_modules/siwc-core bundled, tarball installed and imported). Live cache hit rate still unmeasured.
+  release_note: 2.1.0 facts verified on the release/2.1.0 working tree (typecheck exit 0, 591/591 tests across 33 files, npm pack with node_modules/siwc-core bundled, tarball installed and imported). Live cache hit rate still unmeasured.
 Translate prose and table text. Keep code, commands, paths, keys, and numbers unchanged.
 -->
 

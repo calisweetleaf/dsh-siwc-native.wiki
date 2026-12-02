@@ -4,11 +4,11 @@ wiki:
   repo: calisweetleaf/dsh-siwc-native
   lang: zh-CN
   translation_of: Home.md
-  source_sha256: 59ce119f7c93c4dd770d3fd035d3455ed851bd7b4b6c948db7b48c4af834edfd   # sha256 of the English page at translation time; mismatch = stale
+  source_sha256: d7ea0a269735fc7f99ce7c672975113b41e52fceea830791b1c7cdeb46520d80   # sha256 of the English page at translation time; mismatch = stale
   source_commit: 883ad1c5403b1ff1b03eebc0b35a3c4d456d2b53
   updated: 2026-12-02
   publish_as: Home-zh-CN.md
-  release_note: 2.1.0 事实已在 release/2.1.0 工作树上核验（typecheck 退出码 0，33 个文件共 590/590 测试通过，npm pack 随包捆绑 node_modules/siwc-core，tarball 已安装并导入）。线上缓存命中率仍未测量。
+  release_note: 2.1.0 事实已在 release/2.1.0 工作树上核验（typecheck 退出码 0，33 个文件共 591/591 测试通过，npm pack 随包捆绑 node_modules/siwc-core，tarball 已安装并导入）。线上缓存命中率仍未测量。
 Translate prose and table text. Keep code, commands, paths, keys, and numbers unchanged.
 -->
 
