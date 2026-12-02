@@ -4,7 +4,7 @@ wiki:
   repo: calisweetleaf/dsh-siwc-native
   lang: zh-CN
   translation_of: Troubleshooting.md
-  source_sha256: 5ce4b42efb9a96c050a192f35fc50de0ba995a8494d3978ffe58b1a57ec0ea09   # sha256 of the English page at translation time; mismatch = stale
+  source_sha256: 7eeee9910090746f3855ddd0c8e36c9fae6cee772d731f4bd4171b4a571ef9b1   # sha256 of the English page at translation time; mismatch = stale
   source_commit: 883ad1c5403b1ff1b03eebc0b35a3c4d456d2b53
   updated: 2026-12-02
   publish_as: Troubleshooting-zh-CN.md
@@ -21,15 +21,18 @@ Translate prose and table text. Keep code, commands, paths, keys, and numbers un
 
 ```bash
 dsh-chatgpt-siwc doctor
+dsh-chatgpt-siwc discover --json
 ```
 
-`doctor` 打印**不含令牌的 JSON**：已加载的构建及其路径、账户文件、注册项、锁和端口。它是任何安装后的第一项检查，因为 Node 模块路径上其他位置的陈旧包副本可能遮蔽已安装的那份。插件启动时也会记录 `dsh-chatgpt-siwc <version> loaded from <path>`。
+`doctor` 打印**不含令牌的 JSON**：已加载的构建及其路径、账户文件、注册项、锁和端口。`discover` 打印不含令牌与 PII 的摘要（或 `--json` 报告），涵盖插件身份、套餐用量就绪状态、缓存或实时模型（`--refresh`）以及回调诊断。它们是任何安装后的首选检查，因为 Node 模块路径上其他位置的陈旧包副本可能遮蔽已安装的那份。插件启动时也会记录 `dsh-chatgpt-siwc <version> loaded from <path>`。
 
-然后：
+然后（外加 DSH 链接检查）：
 
 ```bash
-dsh-chatgpt-siwc status   # token-free public view of the account
-dsh-chatgpt-siwc models   # rebuild and print the account's model index
+dsh-chatgpt-siwc status                     # token-free public view of the account
+dsh-chatgpt-siwc models                     # rebuild and print the account's model index
+dsh plugin --profile web why dsh-chatgpt-siwc
+dsh web --dump-config
 ```
 
 人类输出语言：`--lang zh|en`，否则 `LC_ALL` → `LC_MESSAGES` → `LANG`。
@@ -54,6 +57,15 @@ dsh-chatgpt-siwc models   # rebuild and print the account's model index
 | `INVALID_CREDENTIAL` / `MISSING_CREDENTIAL` | ID 令牌 / 身份 / client-id 不匹配，或没有账户 | 重新登录 |
 
 响应头前的 `TIMEOUT` 或 `TRANSPORT` **绝不自动重试**。从未返回响应头的 POST 可能已经消耗了套餐用量，再发一次可能消耗两次。唯一的例外是明确的 **401**，它证明拒绝且未消耗：那会强制一次刷新和一次重试。
+
+## 插件 CLI 报 `spawn pnpm ENOENT`
+
+`dsh plugin --profile web ...` 会把包安装与检查委派给 `pnpm`。如果 `dsh plugin --profile web why dsh-chatgpt-siwc` 或 `add` 报 `spawn pnpm ENOENT`，说明 `PATH` 上缺少 `pnpm` 或其链接已损坏：
+
+```bash
+which pnpm && pnpm --version
+corepack enable pnpm   # if Corepack is installed with Node but pnpm shims are missing
+```
 
 ## 孤儿锁
 

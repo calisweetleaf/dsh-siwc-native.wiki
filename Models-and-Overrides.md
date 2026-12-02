@@ -33,8 +33,16 @@ GET /v1/models   (per account, with the plan access token)
 Rebuild and inspect it without credentials:
 
 ```bash
-dsh-chatgpt-siwc models   # prints model IDs, names, advertised effort IDs
+dsh-chatgpt-siwc models          # prints model IDs, names, advertised effort IDs
+dsh-chatgpt-siwc discover --json # token-free readiness + cached models (add --refresh for live /v1/models)
 ```
+
+## DSH discovery tool (`siwc_discover`)
+
+When DSH mounts its optional `tools` service (`ctx.inject(['tools'], ...)` in `src/index.ts`, keeping `inject = ['llm']` unchanged), the plugin registers `siwc_discover` from host-free `src/discover.ts` (also exported as `discoverSiwc` / `createSiwcDiscoveryTool` from `dsh-chatgpt-siwc` and `dsh-chatgpt-siwc/discover`):
+
+- **Arguments:** `action` (`"all" | "status" | "models"`, default `"all"`), `refresh` (`boolean`, default `false` — cache-only unless `true`), `lang` (`"en" | "zh"`, default `"en"`).
+- **Concurrency & safety:** `isConcurrencySafe` returns `refresh !== true`; output (`plugin`, `auth`, `models`, `capabilities`, `diagnostics`, `summary`) is strictly token-free and email/PII-free.
 
 ## Freshness
 

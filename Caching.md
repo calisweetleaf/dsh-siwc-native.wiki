@@ -73,7 +73,7 @@ Measured results only. Anything not measured is labelled as such.
 | Prompt-cache affinity, independent bench | Body `prompt_cache_key` alone: **0.00 cached in 6/6 runs**. With `session_id` header: **0.91–0.98 in 6/6 runs**, two models. The body key made no measurable difference once the header was present | [Kogen Bench round `chatgpt-session-cache-1`](https://bench.kogen.dev/rounds/chatgpt-session-cache-1/), synthetic 8-turn conversation on the ChatGPT-subscription Responses route (`api.openai.com/v1/responses`) — the same route this plugin uses |
 | Prompt-cache hit rate, **this plugin live** | **Not yet measured** | No live turn has run on the 2.1.0 tree. The live probe is operator-gated |
 | Cache with `include` + `prompt_cache_key` accepted by a plan token | **Unverified** | If the first live turn answers 400, drop `include` first |
-| Code contract | 591 / 591 tests across 33 files, including round-trip through the host's own `AssistantStreamAccumulator` and `BlockAssembler`, plus 40 golden fixtures pinning the wire bytes | `npm ci && npm test` on `release/2.1.0`, Node 24.22.1, 2026-12-02 |
+| Code contract | 604 / 604 tests across 34 files, including round-trip through the host's own `AssistantStreamAccumulator` and `BlockAssembler`, plus 40 golden fixtures pinning the wire bytes | `npm ci && npm test` on `release/2.1.0`, Node 24.22.1, 2026-12-02 |
 
 The Kogen bench is **not** a measurement of this build. It is independent evidence for the header mechanism this plugin implements.
 

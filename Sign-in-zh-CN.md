@@ -4,7 +4,7 @@ wiki:
   repo: calisweetleaf/dsh-siwc-native
   lang: zh-CN
   translation_of: Sign-in.md
-  source_sha256: 750b4ba2414ffbe745d0e33c8e60dca41a468a72198ba622b7d39030fd239d1c   # sha256 of the English page at translation time; mismatch = stale
+  source_sha256: 8e19eee6784fe33ba7c99aeeb42ffe5c07a469997fb3bbed7a77c63839721f85   # sha256 of the English page at translation time; mismatch = stale
   source_commit: 883ad1c5403b1ff1b03eebc0b35a3c4d456d2b53
   updated: 2026-12-02
   publish_as: Sign-in-zh-CN.md
@@ -57,7 +57,7 @@ chatgpt.tokens.use.direct
 - Harness 主目录中一个仅属主可读的账户文件（默认 `chatgpt-siwc/accounts.json`；用 `storePath` 覆盖）。
 - 写入经过跨进程锁（`accounts.json.lock`）。
 - bearer 令牌只会发送到 `https://api.openai.com` 或精确的回环主机。`src/api-origin.ts` 拒绝形似后缀、userinfo 花招、尾部点号、非默认端口、向公共源发送明文，以及 Codex 后端——全部以 `INVALID_CONFIG`。
-- 任何命令都不打印令牌、邮箱或机密。`doctor` 和 `status` 在构造上就不含令牌。
+- 任何命令或发现界面都不打印令牌、邮箱或机密。`doctor`、`status` 和 `discover`（以及 `siwc_discover` DSH 工具）在构造上就不含令牌与 PII。
 
 ## 刷新
 
@@ -91,6 +91,7 @@ dsh-chatgpt-siwc logout [--purge]
 
 ```bash
 dsh-chatgpt-siwc doctor
+dsh-chatgpt-siwc discover --json
 dsh-chatgpt-siwc status
 ```
 

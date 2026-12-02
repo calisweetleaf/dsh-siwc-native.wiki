@@ -4,7 +4,7 @@ wiki:
   repo: calisweetleaf/dsh-siwc-native
   lang: zh-CN
   translation_of: Install.md
-  source_sha256: 7b4a873a11a5311b9edb05d8eb3f72d72a3bb701402d9fa8a52a126abe28390a   # sha256 of the English page at translation time; mismatch = stale
+  source_sha256: c983c581a26096f5fb000f70f50a38cad6f666c2469d90fd8d4e7603d92fb4f7   # sha256 of the English page at translation time; mismatch = stale
   source_commit: 883ad1c5403b1ff1b03eebc0b35a3c4d456d2b53
   updated: 2026-12-02
   publish_as: Install-zh-CN.md
@@ -35,9 +35,11 @@ profile 必须位于 pnpm 参数之前：
 ```bash
 dsh plugin --profile web add dsh-chatgpt-siwc              # npm (2.0.2 until 2.1.0 is published)
 dsh plugin --profile web add ./dsh-chatgpt-siwc-2.1.0.tgz  # a packed tarball (bundles siwc-core)
+dsh plugin --profile web why dsh-chatgpt-siwc              # inspect linkage & resolved version
+dsh web --dump-config                                      # confirm siwc-dsh-core route config
 ```
 
-安装打包好的 tarball 或 npm 包，**而不是源码目录**：已发布的 `lib/` 在宿主上无需构建步骤。
+安装打包好的 tarball 或 npm 包，**而不是源码目录**：已发布的 `lib/` 在宿主上无需构建步骤。`dsh plugin` 底层会调用 `pnpm`，因此请确保 `PATH` 上可以找到 `pnpm`（若出现 `spawn pnpm ENOENT`，可运行 `corepack enable pnpm`）。
 
 ### 为什么 tarball 携带 `node_modules/siwc-core`
 
@@ -55,11 +57,12 @@ dsh plugin --profile web add ./dsh-chatgpt-siwc-2.1.0.tgz  # a packed tarball (b
 ## 检查是否安装成功
 
 ```bash
-dsh-chatgpt-siwc doctor   # token-free JSON: loaded build + path, accounts file, registrations, lock, port
-npm pack --dry-run        # expected: 161 files for 2.1.0, including node_modules/siwc-core
+dsh-chatgpt-siwc doctor          # token-free JSON: loaded build + path, accounts file, registrations, lock, port
+dsh-chatgpt-siwc discover --json # token-free & PII-free report: plugin, readiness, models, capabilities
+npm pack --dry-run               # expected: includes node_modules/siwc-core, lib/discover.js, locale/*.json, visual/icon.svg
 ```
 
-Node 模块路径上其他位置的陈旧包副本——例如祖先 `node_modules` 中的旧符号链接——可能遮蔽已安装的那份。插件启动时会记录 `dsh-chatgpt-siwc <version> loaded from <path>`，`doctor` 也打印同样的信息。**每次安装后都要检查。**
+Node 模块路径上其他位置的陈旧包副本——例如祖先 `node_modules` 中的旧符号链接——可能遮蔽已安装的那份。插件启动时会记录 `dsh-chatgpt-siwc <version> loaded from <path>`，`doctor` / `discover` 也打印同样的信息。**每次安装后都要检查。**
 
 ## 开发安装
 

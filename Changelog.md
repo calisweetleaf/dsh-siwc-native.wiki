@@ -59,8 +59,14 @@ The first published release built from the `0.2.1-rc.5` engine line. The `2.0.x`
 - Thinking smoother for reasoning display.
 - Local per-account spend meter (never sent anywhere).
 - Settings card and account panel render failures in the current locale with retry, and cancel a pending sign-in before unmounting.
-- Bilingual CLI and doctor output (`--lang zh|en`, else locale environment).
+- Bilingual CLI, `doctor`, and `discover` output (`--lang zh|en`, else locale environment).
 - Attachment projection is host policy; refusals stay explicit.
+
+### Discovery & plugin readiness
+
+- Package discovery metadata in `package.json` (`icon: "./visual/icon.svg"`, `exports["./discover"]`, `dsh.manifestVersion: 1`, `dsh.bundle.listedByDefault: true`, `dsh.bundle.patch`, `dsh.client`) and bilingual descriptions in `locale/{en,zh}.json`.
+- Host-free `src/discover.ts` (`discoverSiwc`, `createSiwcDiscoveryTool`, `SIWC_DISCOVERY_TOOL_NAME`) registering the token-free & PII-free `siwc_discover` DSH tool optionally via `ctx.inject(['tools'], ...)` in `src/index.ts` (keeping `inject = ['llm']` unchanged).
+- CLI `dsh-chatgpt-siwc discover [--refresh] [--json] [--store <path>] [--lang zh|en]` (`src/bin.ts`, `src/locales/cli.ts`), plus stale `src/index.ts` comment reconciliation (`siwc-dsh-core`, `300000 ms (300 seconds)`).
 
 ### Live probe
 
@@ -93,18 +99,19 @@ Local run on `release/2.1.0`, Node 24.22.1, 2026-12-02:
 | --- | --- |
 | `npm ci` | exit 0 |
 | `npm run typecheck` | exit 0 (core + server + client) |
-| `npm test` | 591 / 591 pass, 33 files |
-| `npm pack` | 161 files, 68 under `node_modules/siwc-core`; no probe |
-| Installed-tarball import | plugin entry, browser bundle, and six `siwc-core` subpaths all import |
+| `npm test` | 604 / 604 pass, 34 files |
+| Discovery & schema checks (R4) | `npm run build` exit 0; `discover --json` / `--lang zh` exit 0; DSH schema checks pass; `tests/discovery.test.ts` (10), `tests/package-metadata.test.ts` (6), `tests/plugin.test.ts` (12), `tests/i18n.test.ts` (123) pass |
+| `npm pack` | 165 files (68 under `node_modules/siwc-core`, no probe); `335.3 kB` packed, `1.3 MB` unpacked |
+| Installed-tarball import | plugin entry (`apply` a function; root exports 48 runtime symbols), `./discover`, browser bundle, and six `siwc-core` subpaths all import; isolated `DSH_HOME` qualification passes |
 | `npm publish --dry-run` | exit 0 |
 
 ### Known limits and open items
 
 - Image and file input is still text-only on the wire.
 - The live cache probe has not been run; this build's prompt-cache hit rate is unmeasured.
+- Live Ultra inference has not been tested.
 - The package name still carries the ChatGPT mark (`dsh-chatgpt-siwc`); renaming is a separate operator-gated decision.
 - `store: false` re-sends the full history every request.
-- The `streamIdleTimeoutMs` doc comment in `src/index.ts` says "default 120 seconds"; the enforced fallback is `300_000`. The comment is stale, the behaviour is not.
 
 ## 2.0.2 — 2026-11-11
 

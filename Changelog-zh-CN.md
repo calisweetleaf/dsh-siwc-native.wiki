@@ -4,7 +4,7 @@ wiki:
   repo: calisweetleaf/dsh-siwc-native
   lang: zh-CN
   translation_of: Changelog.md
-  source_sha256: dc11b81698d6e0ec0ea977fb7f701bb6b06df7542ce3e5d6f8444d9ca52cf03d   # sha256 of the English page at translation time; mismatch = stale
+  source_sha256: 723f9f89578092493968201b90f666fab8d0b4fd2a6d1afe8d99ddaf928a53e3   # sha256 of the English page at translation time; mismatch = stale
   source_commit: 883ad1c5403b1ff1b03eebc0b35a3c4d456d2b53
   updated: 2026-12-02
   publish_as: Changelog-zh-CN.md
@@ -59,8 +59,14 @@ Translate prose and table text. Keep code, commands, paths, keys, and numbers un
 - 用于推理展示的思考平滑器。
 - 本地按账户花费计（绝不发送到任何地方）。
 - 设置卡片与账户面板以当前语言环境渲染失败并提供重试，卸载前取消待处理的登录。
-- 双语 CLI 与 doctor 输出（`--lang zh|en`，否则语言环境变量）。
+- 双语 CLI、`doctor` 与 `discover` 输出（`--lang zh|en`，否则语言环境变量）。
 - 附件投影是宿主策略；拒绝保持显式。
+
+### 发现与插件就绪
+
+- `package.json` 中的包发现元数据（`icon: "./visual/icon.svg"`、`exports["./discover"]`、`dsh.manifestVersion: 1`、`dsh.bundle.listedByDefault: true`、`dsh.bundle.patch`、`dsh.client`）与 `locale/{en,zh}.json` 中的双语描述。
+- 与宿主无关的 `src/discover.ts`（`discoverSiwc`、`createSiwcDiscoveryTool`、`SIWC_DISCOVERY_TOOL_NAME`），在 `src/index.ts` 中通过 `ctx.inject(['tools'], ...)` 可选注册不含令牌且不含 PII 的 `siwc_discover` DSH 工具（保持 `inject = ['llm']` 不变）。
+- CLI `dsh-chatgpt-siwc discover [--refresh] [--json] [--store <path>] [--lang zh|en]`（`src/bin.ts`、`src/locales/cli.ts`），以及 `src/index.ts` 中过时注释的协调修复（`siwc-dsh-core`、`300000 ms (300 seconds)`）。
 
 ### 线上探针
 
@@ -93,18 +99,19 @@ Translate prose and table text. Keep code, commands, paths, keys, and numbers un
 | --- | --- |
 | `npm ci` | 退出码 0 |
 | `npm run typecheck` | 退出码 0（core + 服务端 + 客户端） |
-| `npm test` | 591 / 591 通过，33 个文件 |
-| `npm pack` | 161 个文件，其中 68 个位于 `node_modules/siwc-core`；无探针 |
-| 已安装 tarball 导入 | 插件入口、浏览器 bundle 与六个 `siwc-core` 子路径全部可导入 |
+| `npm test` | 604 / 604 通过，34 个文件 |
+| 发现与 schema 检查（R4） | `npm run build` 退出码 0；`discover --json` / `--lang zh` 退出码 0；DSH schema 检查通过；`tests/discovery.test.ts`（10）、`tests/package-metadata.test.ts`（6）、`tests/plugin.test.ts`（12）、`tests/i18n.test.ts`（123）通过 |
+| `npm pack` | 165 个文件（68 个位于 `node_modules/siwc-core`，无探针）；打包后 `335.3 kB`，解包后 `1.3 MB` |
+| 已安装 tarball 导入 | 插件入口（`apply` 是函数；根入口导出 48 个运行时符号）、`./discover`、浏览器 bundle 与六个 `siwc-core` 子路径全部可导入；独立 `DSH_HOME` 验证通过 |
 | `npm publish --dry-run` | 退出码 0 |
 
 ### 已知限制与待办事项
 
 - 图像和文件输入在线上协议上仍仅文本。
 - 线上缓存探针尚未运行；本构建的提示词缓存命中率未测量。
+- 实时 Ultra 推理尚未测试。
 - 包名仍携带 ChatGPT 商标（`dsh-chatgpt-siwc`）；重命名是一项单独的需操作者授权的决策。
 - `store: false` 每次请求重发完整历史。
-- `src/index.ts` 中 `streamIdleTimeoutMs` 的文档注释写着"默认 120 秒"；强制执行的回退值是 `300_000`。注释过期了，行为没有。
 
 ## 2.0.2 — 2026-11-11
 

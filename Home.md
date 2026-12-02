@@ -8,7 +8,7 @@ wiki:
   translations:
     zh-CN: Home-zh-CN.md
   publish_as: Home.md
-  release_note: 2.1.0 facts verified on the release/2.1.0 working tree (typecheck exit 0, 591/591 tests across 33 files, npm pack with node_modules/siwc-core bundled, tarball installed and imported). Live cache hit rate still unmeasured.
+  release_note: 2.1.0 facts verified on the release/2.1.0 working tree (typecheck exit 0, 604/604 tests across 34 files, npm pack 165 files / 335.3 kB with node_modules/siwc-core bundled, and isolated DSH_HOME qualification). Live cache hit rate still unmeasured.
 Translate prose and table text. Keep code, commands, paths, keys, and numbers unchanged.
 -->
 
@@ -45,7 +45,7 @@ The full engineering reference — components, API surface, evidence table, road
 
 The plan route is treated as a contract enforced in code, not a vibe:
 
-- **Live model discovery, no static list.** `GET /v1/models` per account, cached locally with an offline fallback. Reasoning efforts come from the catalog entry and are never invented.
+- **Live model discovery & DSH `siwc_discover` tool.** `GET /v1/models` per account, cached locally with an offline fallback. Reasoning efforts come from the catalog entry and are never invented. `dsh-chatgpt-siwc discover` and the optional `siwc_discover` tool (`ctx.inject(['tools'], ...)`) expose token-free readiness and models, backed by `dsh` manifest metadata (`icon`, `dsh.manifestVersion: 1`, `dsh.bundle.listedByDefault: true`, `locale/*.json`).
 - **Deterministic prompt caching.** A `session-id` header carrying the same value as `prompt_cache_key`, a system prompt that stops rewriting itself mid-conversation, and encrypted reasoning replayed instead of re-reasoned. See [Caching](Caching).
 - **Sign-in is not authorization.** The granted `chatgpt.tokens.use.direct` scope is the usage gate. A successful login alone enables nothing.
 - **A host-free engine.** The portable half lives in `packages/siwc-core` with zero host imports and zero `node:*` imports, enforced by an import-boundary test. It ships inside the plugin tarball via `bundleDependencies`.
@@ -67,7 +67,7 @@ These are not negotiable, and they are enforced in code and tests:
 - SIWC public Responses API only. Never `~/.codex/auth.json`, Codex backend endpoints, or Codex app credentials.
 - No account pooling and no shared-token services. One account's client id only ever travels with that account's tokens.
 - The bearer token only ever travels to `https://api.openai.com` or an exact loopback host. Look-alike hosts, userinfo tricks, trailing dots, non-default ports, and plaintext to the public origin are rejected with `INVALID_CONFIG`.
-- Tokens and secrets never appear in logs, CLI output, tests, docs, or public artifacts. `dsh-chatgpt-siwc doctor` is token-free by construction.
+- Tokens and secrets never appear in logs, CLI output, tests, docs, or public artifacts. `dsh-chatgpt-siwc doctor` and `dsh-chatgpt-siwc discover` (plus `siwc_discover`) are token-free and PII-free by construction.
 - Your sign-in stays on this computer: an owner-only file in the Harness home.
 
 ## Not affiliated

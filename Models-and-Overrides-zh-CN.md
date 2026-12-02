@@ -4,7 +4,7 @@ wiki:
   repo: calisweetleaf/dsh-siwc-native
   lang: zh-CN
   translation_of: Models-and-Overrides.md
-  source_sha256: 4d1038e12c7681a1e43aa6e10696cb6e223a6bcd0b16f4ace0e888192340483a   # sha256 of the English page at translation time; mismatch = stale
+  source_sha256: 8c4c5837d916fa39cac1be602574c4ec64c3c6dc705c18e987f0bce0a5fd7773   # sha256 of the English page at translation time; mismatch = stale
   source_commit: 883ad1c5403b1ff1b03eebc0b35a3c4d456d2b53
   updated: 2026-12-02
   publish_as: Models-and-Overrides-zh-CN.md
@@ -33,8 +33,16 @@ GET /v1/models   (per account, with the plan access token)
 无需凭据即可重建并查看：
 
 ```bash
-dsh-chatgpt-siwc models   # prints model IDs, names, advertised effort IDs
+dsh-chatgpt-siwc models          # prints model IDs, names, advertised effort IDs
+dsh-chatgpt-siwc discover --json # token-free readiness + cached models (add --refresh for live /v1/models)
 ```
+
+## DSH 发现工具（`siwc_discover`）
+
+当 DSH 挂载了可选的 `tools` 服务（`src/index.ts` 中通过 `ctx.inject(['tools'], ...)` 接入，保持 `inject = ['llm']` 不变）时，插件会注册来自宿主无关模块 `src/discover.ts` 的 `siwc_discover`（同时以 `discoverSiwc` / `createSiwcDiscoveryTool` 导出自 `dsh-chatgpt-siwc` 与 `dsh-chatgpt-siwc/discover`）：
+
+- **参数：**`action`（`"all" | "status" | "models"`，默认 `"all"`）、`refresh`（`boolean`，默认 `false`——除非为 `true`，否则仅读缓存）、`lang`（`"en" | "zh"`，默认 `"en"`）。
+- **并发与安全：**`isConcurrencySafe` 返回 `refresh !== true`；输出（`plugin`、`auth`、`models`、`capabilities`、`diagnostics`、`summary`）严格不含令牌与邮箱/PII。
 
 ## 新鲜度
 

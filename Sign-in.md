@@ -57,7 +57,7 @@ Requests count toward your ChatGPT plan limits.
 - An owner-only accounts file in the Harness home (`chatgpt-siwc/accounts.json` by default; override with `storePath`).
 - Writes go through a cross-process lock (`accounts.json.lock`).
 - The bearer token only ever travels to `https://api.openai.com` or an exact loopback host. `src/api-origin.ts` rejects look-alike suffixes, userinfo tricks, trailing dots, non-default ports, plaintext to the public origin, and the Codex backend — all with `INVALID_CONFIG`.
-- No token, email, or secret is printed by any command. `doctor` and `status` are token-free by construction.
+- No token, email, or secret is printed by any command or discovery surface. `doctor`, `status`, and `discover` (plus the `siwc_discover` DSH tool) are token-free and PII-free by construction.
 
 ## Refresh
 
@@ -91,6 +91,7 @@ The card names the step it stopped at (for example *exchanging the approval for 
 
 ```bash
 dsh-chatgpt-siwc doctor
+dsh-chatgpt-siwc discover --json
 dsh-chatgpt-siwc status
 ```
 

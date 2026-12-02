@@ -35,9 +35,11 @@ The profile must precede pnpm arguments:
 ```bash
 dsh plugin --profile web add dsh-chatgpt-siwc              # npm (2.0.2 until 2.1.0 is published)
 dsh plugin --profile web add ./dsh-chatgpt-siwc-2.1.0.tgz  # a packed tarball (bundles siwc-core)
+dsh plugin --profile web why dsh-chatgpt-siwc              # inspect linkage & resolved version
+dsh web --dump-config                                      # confirm siwc-dsh-core route config
 ```
 
-Install the packed tarball or the npm package, **not a source directory**: the published `lib/` needs no build step on the host.
+Install the packed tarball or the npm package, **not a source directory**: the published `lib/` needs no build step on the host. `dsh plugin` invokes `pnpm` under the hood, so ensure `pnpm` is on `PATH` (for example via `corepack enable pnpm` if `spawn pnpm ENOENT` occurs).
 
 ### Why the tarball carries `node_modules/siwc-core`
 
@@ -55,11 +57,12 @@ The bundled core is private to the plugin: a consumer's own root cannot `import 
 ## Check that it worked
 
 ```bash
-dsh-chatgpt-siwc doctor   # token-free JSON: loaded build + path, accounts file, registrations, lock, port
-npm pack --dry-run        # expected: 161 files for 2.1.0, including node_modules/siwc-core
+dsh-chatgpt-siwc doctor          # token-free JSON: loaded build + path, accounts file, registrations, lock, port
+dsh-chatgpt-siwc discover --json # token-free & PII-free report: plugin, readiness, models, capabilities
+npm pack --dry-run               # expected: includes node_modules/siwc-core, lib/discover.js, locale/*.json, visual/icon.svg
 ```
 
-A stale copy of this package elsewhere on Node's module path — for example an old symlink in an ancestor `node_modules` — can shadow the installed one. The plugin logs `dsh-chatgpt-siwc <version> loaded from <path>` at startup, and `doctor` prints the same. **Check it after every install.**
+A stale copy of this package elsewhere on Node's module path — for example an old symlink in an ancestor `node_modules` — can shadow the installed one. The plugin logs `dsh-chatgpt-siwc <version> loaded from <path>` at startup, and `doctor` / `discover` print the same. **Check it after every install.**
 
 ## Development install
 

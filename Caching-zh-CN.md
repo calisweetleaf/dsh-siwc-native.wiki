@@ -4,7 +4,7 @@ wiki:
   repo: calisweetleaf/dsh-siwc-native
   lang: zh-CN
   translation_of: Caching.md
-  source_sha256: 694c629b11ea351f8e2738df424be6a3594fdcba157d86d2aa848c2d473beafe   # sha256 of the English page at translation time; mismatch = stale
+  source_sha256: c03b2e095ca2b5a0cb2f7d596e7d23d755c0c7fb0052c254906ae619156fcd75   # sha256 of the English page at translation time; mismatch = stale
   source_commit: 883ad1c5403b1ff1b03eebc0b35a3c4d456d2b53
   updated: 2026-12-02
   publish_as: Caching-zh-CN.md
@@ -73,7 +73,7 @@ include: ['reasoning.encrypted_content']
 | 提示词缓存亲和性，独立基准 | 仅 body `prompt_cache_key`：**6/6 次运行缓存 0.00**。带 `session_id` 请求头：**6/6 次运行 0.91–0.98**，两个模型。请求头存在后，body 键没有产生可测量的差异 | [Kogen Bench 轮次 `chatgpt-session-cache-1`](https://bench.kogen.dev/rounds/chatgpt-session-cache-1/)，在 ChatGPT 订阅 Responses 路由（`api.openai.com/v1/responses`）上的合成 8 轮对话——与本插件使用的路由相同 |
 | 提示词缓存命中率，**本插件线上** | **尚未测量** | 2.1.0 树上没有运行过任何线上轮次。线上探针需操作者授权 |
 | 套餐令牌接受 `include` + `prompt_cache_key` 的缓存 | **未验证** | 如果首个线上轮次回答 400，先去掉 `include` |
-| 代码契约 | 33 个文件共 591 / 591 测试，包括经由宿主自己的 `AssistantStreamAccumulator` 和 `BlockAssembler` 的往返，外加 40 个 golden 固定装置钉住线上协议字节 | 在 `release/2.1.0` 上 `npm ci && npm test`，Node 24.22.1，2026-12-02 |
+| 代码契约 | 34 个文件共 604 / 604 测试，包括经由宿主自己的 `AssistantStreamAccumulator` 和 `BlockAssembler` 的往返，外加 40 个 golden 固定装置钉住线上协议字节 | 在 `release/2.1.0` 上 `npm ci && npm test`，Node 24.22.1，2026-12-02 |
 
 Kogen 基准**不是**对本构建的测量。它是本插件所实现的请求头机制的独立证据。
 

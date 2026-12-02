@@ -4,11 +4,11 @@ wiki:
   repo: calisweetleaf/dsh-siwc-native
   lang: zh-CN
   translation_of: Home.md
-  source_sha256: d7ea0a269735fc7f99ce7c672975113b41e52fceea830791b1c7cdeb46520d80   # sha256 of the English page at translation time; mismatch = stale
+  source_sha256: f802da82c68e8fd97be607285cb653551238765385b278d103c614aa5faa19b9   # sha256 of the English page at translation time; mismatch = stale
   source_commit: 883ad1c5403b1ff1b03eebc0b35a3c4d456d2b53
   updated: 2026-12-02
   publish_as: Home-zh-CN.md
-  release_note: 2.1.0 事实已在 release/2.1.0 工作树上核验（typecheck 退出码 0，33 个文件共 591/591 测试通过，npm pack 随包捆绑 node_modules/siwc-core，tarball 已安装并导入）。线上缓存命中率仍未测量。
+  release_note: 2.1.0 事实已在 release/2.1.0 工作树上核验（typecheck 退出码 0，34 个文件共 604/604 测试通过，npm pack 165 个文件 / 335.3 kB 并捆绑 node_modules/siwc-core，以及独立 DSH_HOME 验证）。线上缓存命中率仍未测量。
 Translate prose and table text. Keep code, commands, paths, keys, and numbers unchanged.
 -->
 
@@ -45,7 +45,7 @@ Translate prose and table text. Keep code, commands, paths, keys, and numbers un
 
 套餐路由被视为在代码中强制执行的契约，而不是一种感觉：
 
-- **实时模型发现，没有静态列表。** 按账户调用 `GET /v1/models`，本地缓存并带离线回退。推理力度来自目录条目，绝不凭空发明。
+- **实时模型发现与 DSH `siwc_discover` 工具。** 按账户调用 `GET /v1/models`，本地缓存并带离线回退。推理力度来自目录条目，绝不凭空发明。`dsh-chatgpt-siwc discover` 与可选的 `siwc_discover` 工具（`ctx.inject(['tools'], ...)`）暴露不含令牌的就绪状态与模型，并由 `dsh` 清单元数据支撑（`icon`、`dsh.manifestVersion: 1`、`dsh.bundle.listedByDefault: true`、`locale/*.json`）。
 - **确定性的提示词缓存。** `session-id` 请求头携带与 `prompt_cache_key` 相同的值，系统提示词不再在对话中途自我重写，加密推理被重放而非重新推理。见[缓存](Caching)。
 - **登录不等于授权。** 被授予的 `chatgpt.tokens.use.direct` 作用域才是用量闸门。仅登录成功不会启用任何东西。
 - **与主机无关的引擎。** 可移植的一半位于 `packages/siwc-core`，零宿主导入、零 `node:*` 导入，由导入边界测试强制保证。它通过 `bundleDependencies` 随插件 tarball 一起发布。
@@ -67,7 +67,7 @@ DSH loop -> adapter.stream() -> serializeRequest() -> POST /v1/responses (store:
 - 仅使用 SIWC 公共 Responses API。绝不使用 `~/.codex/auth.json`、Codex 后端端点或 Codex 应用凭据。
 - 不做账户池化，不做共享令牌服务。一个账户的 client id 只会与该账户自己的令牌一起传输。
 - bearer 令牌只会发送到 `https://api.openai.com` 或精确的回环主机。形似主机、userinfo 花招、尾部点号、非默认端口，以及向公共源发送明文，都会被以 `INVALID_CONFIG` 拒绝。
-- 令牌和机密绝不出现在日志、CLI 输出、测试、文档或公共产物中。`dsh-chatgpt-siwc doctor` 在构造上就不含令牌。
+- 令牌和机密绝不出现在日志、CLI 输出、测试、文档或公共产物中。`dsh-chatgpt-siwc doctor` 与 `dsh-chatgpt-siwc discover`（以及 `siwc_discover`）在构造上就不含令牌与 PII。
 - 你的登录凭据只留在这台计算机上：Harness 主目录中一个仅属主可读的文件。
 
 ## 无关联声明

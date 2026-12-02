@@ -21,15 +21,18 @@ Translate prose and table text. Keep code, commands, paths, keys, and numbers un
 
 ```bash
 dsh-chatgpt-siwc doctor
+dsh-chatgpt-siwc discover --json
 ```
 
-`doctor` prints **token-free JSON**: the loaded build and its path, the accounts file, registrations, the lock, and the port. It is the first check after any install, because a stale copy of the package elsewhere on Node's module path can shadow the installed one. The plugin also logs `dsh-chatgpt-siwc <version> loaded from <path>` at startup.
+`doctor` prints **token-free JSON**: the loaded build and its path, the accounts file, registrations, the lock, and the port. `discover` prints a token-free and PII-free summary (or `--json` report) covering plugin identity, plan-usage readiness, cached/live models (`--refresh`), and callback diagnostics. They are the first checks after any install, because a stale copy of the package elsewhere on Node's module path can shadow the installed one. The plugin also logs `dsh-chatgpt-siwc <version> loaded from <path>` at startup.
 
-Then:
+Then (plus DSH linkage checks):
 
 ```bash
-dsh-chatgpt-siwc status   # token-free public view of the account
-dsh-chatgpt-siwc models   # rebuild and print the account's model index
+dsh-chatgpt-siwc status                     # token-free public view of the account
+dsh-chatgpt-siwc models                     # rebuild and print the account's model index
+dsh plugin --profile web why dsh-chatgpt-siwc
+dsh web --dump-config
 ```
 
 Human output language: `--lang zh|en`, else `LC_ALL` → `LC_MESSAGES` → `LANG`.
@@ -54,6 +57,15 @@ Human output language: `--lang zh|en`, else `LC_ALL` → `LC_MESSAGES` → `LANG
 | `INVALID_CREDENTIAL` / `MISSING_CREDENTIAL` | ID token / identity / client-id mismatch, or no account | Sign in again |
 
 A pre-header `TIMEOUT` or `TRANSPORT` is **never retried automatically**. A POST that never returned headers may already have spent plan usage, and a second send could spend it twice. The one exception is a definite **401**, which proves refusal without consumption: that forces one refresh and one retry.
+
+## Plugin CLI fails with `spawn pnpm ENOENT`
+
+`dsh plugin --profile web ...` delegates package installation and inspection to `pnpm`. If `dsh plugin --profile web why dsh-chatgpt-siwc` or `add` fails with `spawn pnpm ENOENT`, `pnpm` is missing or broken on `PATH`:
+
+```bash
+which pnpm && pnpm --version
+corepack enable pnpm   # if Corepack is installed with Node but pnpm shims are missing
+```
 
 ## Orphan lock
 
